@@ -3,9 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veranstaltungen – Vino Weinbar Bassum</title>
-    <link rel="icon" href="favicon-32x32.png" type="image/png">
-    <meta name="description" content="Veranstaltungen in der Vino Weinbar Bassum – Lesungen, Musikabende und besondere Genussmomente. Aktuelle Termine auf einen Blick.">
+    <title>Veranstaltungen in der Vino Weinbar Bassum</title>
+    <link rel="icon" href="/favicon-32x32.png" type="image/png">
+    <meta name="description" content="Lesungen, Musikabende und besondere Abende in der Vino Weinbar in Bassum, Sulinger Straße 19A. Alle Termine mit Datum, Uhrzeit und Reservierung.">
+    <link rel="canonical" href="https://www.vino-bassum.de/veranstaltungen.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="Vino Weinbar Bassum">
+    <meta property="og:url" content="https://www.vino-bassum.de/veranstaltungen.html">
+    <meta property="og:title" content="Veranstaltungen in der Vino Weinbar Bassum">
+    <meta property="og:description" content="Lesungen, Musikabende und besondere Abende. Alle Termine auf einen Blick.">
+    <meta property="og:image" content="https://www.vino-bassum.de/bilder/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         /* Schriften liegen auf dem eigenen Server, keine Verbindung zu Google Fonts */
         @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/inter-latin-300-normal.woff2') format('woff2'); }
@@ -64,6 +75,7 @@
         }
         .page-header h1 { font-size: 2.2rem; margin-bottom: 12px; }
         .page-header p { font-size: 1.05rem; color: #555; }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 
         section { padding: 20px 25px 40px; max-width: 800px; margin: 0 auto; }
         .section-title {
@@ -91,11 +103,14 @@
             text-align: center;
             line-height: 0;
         }
+        /* Feste Bildflaeche, damit die Seite beim Laden der Flyer nicht springt.
+           Der Flyer wird darin vollstaendig gezeigt (contain), egal welches Format. */
         .event-media img {
-            max-width: 100%;
-            max-height: 520px;
-            width: auto;
+            display: block;
+            width: 100%;
             height: auto;
+            aspect-ratio: 3 / 4;
+            max-height: 520px;
             object-fit: contain;
         }
 
@@ -115,7 +130,7 @@
         .event-datebadge .mon { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; }
 
         .event-title { font-size: 1.5rem; margin-bottom: 4px; }
-        .event-subtitle { font-size: 0.95rem; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; font-weight: 400; }
+        .event-subtitle { font-size: 0.95rem; color: #7A5C00; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; font-weight: 400; }
 
         .event-desc { margin-bottom: 22px; }
 
@@ -129,7 +144,7 @@
             font-size: 0.95rem;
         }
         .meta-row:last-child { border-bottom: none; }
-        .meta-row .label { color: #888; }
+        .meta-row .label { color: #666; }
         .meta-row .value { text-align: right; font-weight: 400; }
 
         .btn {
@@ -163,7 +178,7 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: #25D366;
+            background: #075E54; /* dunkles WhatsApp-Gruen, Kontrast AA */
             color: #fff;
             text-decoration: none;
             padding: 12px 24px;
@@ -194,7 +209,12 @@
             margin-top: 30px;
         }
         .footer-nav { margin-top: 20px; }
-        .footer-nav a { color: #888; text-decoration: none; margin: 0 10px; }
+        .footer-nav a { display: inline-block; padding: 6px 0; color: #666; text-decoration: none; margin: 0 10px; }
+        footer address { font-style: normal; }
+        footer a { color: var(--text); }
+        .tel { display: inline-block; padding: 4px 0; }
+        .copyright { margin-top: 20px; color: #767676; font-size: 0.75rem; }
+        .nav-links a { display: inline-block; padding-top: 6px; }
 
         @media (min-width: 768px) {
             .page-header { padding: 90px 20px 40px; }
@@ -205,13 +225,17 @@
 </head>
 <body>
 
-<nav>
-    <a href="index.html" class="logo">VINO BASSUM</a>
+<header>
+<nav aria-label="Hauptmenü">
+    <a href="/" class="logo">VINO BASSUM</a>
     <div class="nav-links">
-        <a href="index.html">Startseite</a>
-        <a href="veranstaltungen.html" class="active">Veranstaltungen</a>
+        <a href="/">Startseite</a>
+        <a href="/veranstaltungen.html" class="active" aria-current="page">Veranstaltungen</a>
     </div>
 </nav>
+</header>
+
+<main>
 
 <div class="page-header">
     <h1>Veranstaltungen</h1>
@@ -231,7 +255,19 @@
 <!--  ins Archiv und lässt ein Bild weg, falls die Datei fehlt.     -->
 <!-- ============================================================= -->
 
-<section>
+<!-- Statische Fassung aller Termine fuer Suchmaschinen und KI-Dienste, die kein JavaScript ausfuehren.
+     Erzeugt am 08.12.2026 aus der Liste unten. Browser mit JavaScript zeigen stattdessen die sortierte Fassung.
+     Kommen neue Termine dazu, erscheinen sie im Browser sofort. Die statische Fassung zieht Claude bei der naechsten Betreuung nach. -->
+<noscript>
+<section id="alle-termine">
+    <h2 class="section-title">Termine</h2>
+    <article class="event-card statisch"><a class="event-media" href="/events/2026-12-20-1-jahr-vino.jpg" target="_blank" rel="noopener"><img src="/events/2026-12-20-1-jahr-vino.jpg" alt="Flyer: 1 Jahr Vino Bar" width="896" height="1181" loading="lazy"></a><div class="event-body"><div class="event-datebadge"><span class="day">20</span><span class="mon">Dez 2026</span></div><h3 class="event-title">1 Jahr Vino Bar</h3><div class="event-subtitle">Jubiläum mit Rita und Elfi, mit Violinist Issa</div><p class="event-desc">Rita und Elfi feiern ein Jahr Vino Bar, Issa spielt Violine. Jubiläumsangebote an diesem Abend: Aperol 6,00 €, Weine (0,2 l) 5,00 € (ausgenommen Rotwein 23, 27, 30 und Weißwein 18), Flammkuchen 11,00 €. Kommt rum auf ein Glas, wir freuen uns riesig auf euch! Weitere Infos folgen in Kürze.</p><div class="event-meta"><div class="meta-row"><span class="label">Datum</span><span class="value">20. Dezember 2026, ab 18:00 Uhr</span></div><div class="meta-row"><span class="label">Ort</span><span class="value">Vino Weinbar, Sulinger Straße 19A, Bassum</span></div><div class="meta-row"><span class="label">Reservierung</span><span class="value">Elfi 0160 90560321 · Rita 0152 52583496</span></div></div></div></article>
+    <article class="event-card statisch"><a class="event-media" href="/events/liebe-ist-alles-2026-11-05.jpeg" target="_blank" rel="noopener"><img src="/events/liebe-ist-alles-2026-11-05.jpeg" alt="Flyer: Liebe ist ALLES und andere grossARTigkeiten" width="1076" height="1614" loading="lazy"></a><div class="event-body"><div class="event-datebadge"><span class="day">5</span><span class="mon">Nov 2026</span></div><h3 class="event-title">Liebe ist ALLES und andere grossARTigkeiten</h3><div class="event-subtitle">Musikalische Eventlesung</div><p class="event-desc">Ein stimmungsvoller Abend aus dem gleichnamigen ARTSignatur PRÄSENTband – Bilder, Gedichte und Geschichte. Anett Hänsch liest mit Lyrikherz: Emotionen für Generationen. Issa Taleb begleitet mit violinistischen Impressionen. Freuen Sie sich auf Lesung, musikalische Begleitung und eine kulinarische Kleinigkeit.</p><div class="event-meta"><div class="meta-row"><span class="label">Datum</span><span class="value">5. November 2026, 18:00 Uhr</span></div><div class="meta-row"><span class="label">Ort</span><span class="value">Vino Weinbar, Sulinger Straße 19A, Bassum</span></div><div class="meta-row"><span class="label">Eintritt</span><span class="value">36,00 € pro Person</span></div><div class="meta-row"><span class="label">Dresscode</span><span class="value">Business-elegant</span></div><div class="meta-row"><span class="label">Reservierung</span><span class="value">Elfi 0160 90560321 · Rita 0152 52583496</span></div></div></div></article>
+    <article class="event-card statisch"><a class="event-media" href="/events/2026-10-17-cocktail-night.jpg" target="_blank" rel="noopener"><img src="/events/2026-10-17-cocktail-night.jpg" alt="Flyer: Cocktail Night" width="1080" height="1080" loading="lazy"></a><div class="event-body"><div class="event-datebadge"><span class="day">17</span><span class="mon">Okt 2026</span></div><h3 class="event-title">Cocktail Night</h3><div class="event-subtitle">mit Hannes bak an der cocktailbar</div><div class="event-meta"><div class="meta-row"><span class="label">Datum</span><span class="value">17. Oktober 2026, 18:00</span></div><div class="meta-row"><span class="label">Ort</span><span class="value">Vino Weinbar, Sulinger Straße 19A, Bassum</span></div><div class="meta-row"><span class="label">Reservierung</span><span class="value">Elfi 0160 90560321 · Rita 0152 52583496</span></div></div></div></article>
+</section>
+</noscript>
+
+<section id="kommende-sektion" hidden>
     <h2 class="section-title">Kommende Veranstaltungen</h2>
     <div id="kommende"></div>
 </section>
@@ -242,16 +278,20 @@
     <div id="vergangene" style="display:none; margin-top:28px;"></div>
 </section>
 
+</main>
+
 <footer>
-    <p><strong>Vino Weinbar Bassum</strong><br>
-    Sulinger Straße 19A | 27211 Bassum<br>
-    Tel: Elfi 0160 90560321 oder Rita 0152 52583496 </p>
+    <address>
+    <strong>Vino Weinbar Bassum</strong><br>
+    Sulinger Straße 19A, 27211 Bassum<br>
+    Telefon: Elfi <a class="tel" href="tel:+4916090560321">0160 90560321</a> oder Rita <a class="tel" href="tel:+4915252583496">0152 52583496</a>
+    </address>
 
     <div class="footer-nav">
-        <a href="Impressum.html">Impressum</a> |
-        <a href="Datenschutz.html">Datenschutz</a>
+        <a href="/Impressum.html">Impressum</a> |
+        <a href="/Datenschutz.html">Datenschutz</a>
     </div>
-    <p style="margin-top: 20px; color: #ccc; font-size: 0.7rem;">&copy; 2026 Vino Weinbar. Alle Rechte vorbehalten.</p>
+    <p class="copyright">&copy; 2026 Vino Weinbar. Alle Rechte vorbehalten.</p>
 </footer>
 
 <script>
@@ -390,6 +430,10 @@ function renderCard(ev, istVergangen) {
     .sort((a,b) => parseDatum(b.datum) - parseDatum(a.datum))
     .slice(0, MAX_VERGANGENE);
 
+  const statisch = document.getElementById("alle-termine");
+  if (statisch) statisch.remove();
+  document.getElementById("kommende-sektion").hidden = false;
+
   const elKommende = document.getElementById("kommende");
   if (kommende.length) {
     elKommende.innerHTML = kommende.map(ev => renderCard(ev, false)).join("");
@@ -421,7 +465,7 @@ function renderCard(ev, istVergangen) {
       "name": ev.titel,
       "startDate": ev.datum,
       "description": ev.beschreibung || ev.untertitel || ev.titel,
-      "image": ev.bild || undefined,
+      "image": ev.bild ? "https://www.vino-bassum.de/" + ev.bild : undefined,
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "location": {
